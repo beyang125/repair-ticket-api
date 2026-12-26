@@ -20,7 +20,7 @@ async def lifespan(app: FastAPI):
 
 app = FastAPI(
     title="Repair Shop Ticket API",
-    description="Record and track repair jobs.",
+    description="Record and track repair jobs. Deployed automatically!",
     version="1.0.0",
     lifespan=lifespan,
 )
