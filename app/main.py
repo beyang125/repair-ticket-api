@@ -1,13 +1,14 @@
 """Starts the API and defines how errors look."""
+import os
 from contextlib import asynccontextmanager
 
-from fastapi import FastAPI
+from fastapi import Depends, FastAPI
 from fastapi.exceptions import RequestValidationError
 from fastapi.openapi.utils import get_openapi
 from fastapi.responses import JSONResponse
 from starlette.exceptions import HTTPException
 
-from .database import init_db
+from .database import get_db, init_db
 from .tickets import router
 
 
@@ -24,6 +25,13 @@ app = FastAPI(
     lifespan=lifespan,
 )
 app.include_router(router)
+
+
+@app.get("/health", tags=["Health"], summary="Check that the API is running")
+def health(db=Depends(get_db)):
+    db.execute("SELECT 1")  # fails if the database cannot be reached
+    # APP_VERSION is set when the Docker image is built
+    return {"status": "ok", "version": os.getenv("APP_VERSION", "local")}
 
 
 @app.exception_handler(RequestValidationError)

@@ -59,3 +59,9 @@ def test_unknown_ticket_returns_404(client):
     response = client.get(f"{URL}/999")
     assert response.status_code == 404
     assert response.json() == {"error": "Ticket not found"}
+
+
+def test_health_check(client):
+    response = client.get("/health")
+    assert response.status_code == 200
+    assert response.json()["status"] == "ok"
