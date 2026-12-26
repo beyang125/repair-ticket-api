@@ -63,6 +63,9 @@
               "application/json": {
                 "schema": {
                   "$ref": "#/components/schemas/Error"
+                },
+                "example": {
+                  "error": "customer_name: Field required"
                 }
               }
             }
@@ -104,9 +107,12 @@
             }
           },
           "400": {
-            "description": "Invalid input",
+            "description": "Invalid id",
             "content": {
               "application/json": {
+                "example": {
+                  "error": "ticket_id: Input should be a valid integer, unable to parse string as an integer"
+                },
                 "schema": {
                   "$ref": "#/components/schemas/Error"
                 }
@@ -117,6 +123,9 @@
             "description": "Ticket not found",
             "content": {
               "application/json": {
+                "example": {
+                  "error": "Ticket not found"
+                },
                 "schema": {
                   "$ref": "#/components/schemas/Error"
                 }
@@ -171,6 +180,9 @@
             "description": "Invalid input",
             "content": {
               "application/json": {
+                "example": {
+                  "error": "customer_name: Field required"
+                },
                 "schema": {
                   "$ref": "#/components/schemas/Error"
                 }
@@ -181,6 +193,9 @@
             "description": "Ticket not found",
             "content": {
               "application/json": {
+                "example": {
+                  "error": "Ticket not found"
+                },
                 "schema": {
                   "$ref": "#/components/schemas/Error"
                 }
@@ -222,9 +237,12 @@
             }
           },
           "400": {
-            "description": "Invalid input",
+            "description": "Invalid id",
             "content": {
               "application/json": {
+                "example": {
+                  "error": "ticket_id: Input should be a valid integer, unable to parse string as an integer"
+                },
                 "schema": {
                   "$ref": "#/components/schemas/Error"
                 }
@@ -235,6 +253,9 @@
             "description": "Ticket not found",
             "content": {
               "application/json": {
+                "example": {
+                  "error": "Ticket not found"
+                },
                 "schema": {
                   "$ref": "#/components/schemas/Error"
                 }

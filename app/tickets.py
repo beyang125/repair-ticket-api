@@ -8,9 +8,16 @@ from .schemas import Error, Message, Ticket, TicketCreate, TicketUpdate
 
 router = APIRouter(prefix="/api/v1/tickets", tags=["Tickets"])
 
-# Error responses shown in Swagger
-BAD_REQUEST = {400: {"model": Error, "description": "Invalid input"}}
-NOT_FOUND = {404: {"model": Error, "description": "Ticket not found"}}
+# Error responses shown in Swagger, with a sample message for each
+def error_doc(code: int, description: str, message: str) -> dict:
+    example = {"application/json": {"example": {"error": message}}}
+    return {code: {"model": Error, "description": description, "content": example}}
+
+
+BAD_BODY = error_doc(400, "Invalid input", "customer_name: Field required")
+BAD_ID = error_doc(400, "Invalid id",
+                   "ticket_id: Input should be a valid integer, unable to parse string as an integer")
+NOT_FOUND = error_doc(404, "Ticket not found", "Ticket not found")
 TicketId = Path(ge=1, le=2**63 - 1, description="The ticket's id")
 
 
@@ -22,7 +29,7 @@ def find_ticket(db: sqlite3.Connection, ticket_id: int) -> dict:
     return dict(row)
 
 
-@router.post("", status_code=201, response_model=Ticket, responses=BAD_REQUEST,
+@router.post("", status_code=201, response_model=Ticket, responses=BAD_BODY,
              summary="Create a ticket")
 def create_ticket(ticket: TicketCreate, db=Depends(get_db)):
     cursor = db.execute(
@@ -39,13 +46,13 @@ def list_tickets(db=Depends(get_db)):
 
 
 @router.get("/{ticket_id}", response_model=Ticket,
-            responses={**BAD_REQUEST, **NOT_FOUND}, summary="View one ticket")
+            responses={**BAD_ID, **NOT_FOUND}, summary="View one ticket")
 def get_ticket(ticket_id: int = TicketId, db=Depends(get_db)):
     return find_ticket(db, ticket_id)
 
 
 @router.put("/{ticket_id}", response_model=Ticket,
-            responses={**BAD_REQUEST, **NOT_FOUND}, summary="Update a ticket")
+            responses={**BAD_BODY, **NOT_FOUND}, summary="Update a ticket")
 def update_ticket(ticket: TicketUpdate, ticket_id: int = TicketId, db=Depends(get_db)):
     find_ticket(db, ticket_id)  # 404 if it does not exist
     db.execute(
@@ -57,7 +64,7 @@ def update_ticket(ticket: TicketUpdate, ticket_id: int = TicketId, db=Depends(ge
 
 
 @router.delete("/{ticket_id}", response_model=Message,
-               responses={**BAD_REQUEST, **NOT_FOUND}, summary="Delete a ticket")
+               responses={**BAD_ID, **NOT_FOUND}, summary="Delete a ticket")
 def delete_ticket(ticket_id: int = TicketId, db=Depends(get_db)):
     find_ticket(db, ticket_id)
     db.execute("DELETE FROM tickets WHERE id = ?", (ticket_id,))
