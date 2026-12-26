@@ -1,0 +1,418 @@
+{
+  "openapi": "3.1.0",
+  "info": {
+    "title": "Repair Shop Ticket API",
+    "description": "Record and track repair jobs.",
+    "version": "1.0.0"
+  },
+  "paths": {
+    "/api/v1/tickets": {
+      "get": {
+        "tags": [
+          "Tickets"
+        ],
+        "summary": "List all tickets",
+        "operationId": "list_tickets_api_v1_tickets_get",
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "items": {
+                    "$ref": "#/components/schemas/Ticket"
+                  },
+                  "type": "array",
+                  "title": "Response List Tickets Api V1 Tickets Get"
+                }
+              }
+            }
+          }
+        }
+      },
+      "post": {
+        "tags": [
+          "Tickets"
+        ],
+        "summary": "Create a ticket",
+        "operationId": "create_ticket_api_v1_tickets_post",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/TicketCreate"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "201": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Ticket"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Invalid input",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/tickets/{ticket_id}": {
+      "get": {
+        "tags": [
+          "Tickets"
+        ],
+        "summary": "View one ticket",
+        "operationId": "get_ticket_api_v1_tickets__ticket_id__get",
+        "parameters": [
+          {
+            "name": "ticket_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "integer",
+              "maximum": 9223372036854775807,
+              "minimum": 1,
+              "description": "The ticket's id",
+              "title": "Ticket Id"
+            },
+            "description": "The ticket's id"
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Ticket"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Invalid input",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "Ticket not found",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          }
+        }
+      },
+      "put": {
+        "tags": [
+          "Tickets"
+        ],
+        "summary": "Update a ticket",
+        "operationId": "update_ticket_api_v1_tickets__ticket_id__put",
+        "parameters": [
+          {
+            "name": "ticket_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "integer",
+              "maximum": 9223372036854775807,
+              "minimum": 1,
+              "description": "The ticket's id",
+              "title": "Ticket Id"
+            },
+            "description": "The ticket's id"
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/TicketUpdate"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Ticket"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Invalid input",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "Ticket not found",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          }
+        }
+      },
+      "delete": {
+        "tags": [
+          "Tickets"
+        ],
+        "summary": "Delete a ticket",
+        "operationId": "delete_ticket_api_v1_tickets__ticket_id__delete",
+        "parameters": [
+          {
+            "name": "ticket_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "integer",
+              "maximum": 9223372036854775807,
+              "minimum": 1,
+              "description": "The ticket's id",
+              "title": "Ticket Id"
+            },
+            "description": "The ticket's id"
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Message"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Invalid input",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "Ticket not found",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          }
+        }
+      }
+    }
+  },
+  "components": {
+    "schemas": {
+      "Error": {
+        "properties": {
+          "error": {
+            "type": "string",
+            "title": "Error"
+          }
+        },
+        "type": "object",
+        "required": [
+          "error"
+        ],
+        "title": "Error"
+      },
+      "Message": {
+        "properties": {
+          "message": {
+            "type": "string",
+            "title": "Message"
+          }
+        },
+        "type": "object",
+        "required": [
+          "message"
+        ],
+        "title": "Message"
+      },
+      "Status": {
+        "type": "string",
+        "enum": [
+          "pending",
+          "in_progress",
+          "done"
+        ],
+        "title": "Status"
+      },
+      "Ticket": {
+        "properties": {
+          "customer_name": {
+            "type": "string",
+            "minLength": 1,
+            "title": "Customer Name",
+            "examples": [
+              "Juan Dela Cruz"
+            ]
+          },
+          "device": {
+            "type": "string",
+            "minLength": 1,
+            "title": "Device",
+            "examples": [
+              "Android phone"
+            ]
+          },
+          "problem": {
+            "type": "string",
+            "minLength": 1,
+            "title": "Problem",
+            "examples": [
+              "Broken screen"
+            ]
+          },
+          "status": {
+            "$ref": "#/components/schemas/Status",
+            "default": "pending"
+          },
+          "id": {
+            "type": "integer",
+            "title": "Id"
+          },
+          "created_at": {
+            "type": "string",
+            "title": "Created At",
+            "description": "UTC date and time"
+          }
+        },
+        "type": "object",
+        "required": [
+          "customer_name",
+          "device",
+          "problem",
+          "id",
+          "created_at"
+        ],
+        "title": "Ticket",
+        "description": "What the API sends back."
+      },
+      "TicketCreate": {
+        "properties": {
+          "customer_name": {
+            "type": "string",
+            "minLength": 1,
+            "title": "Customer Name",
+            "examples": [
+              "Juan Dela Cruz"
+            ]
+          },
+          "device": {
+            "type": "string",
+            "minLength": 1,
+            "title": "Device",
+            "examples": [
+              "Android phone"
+            ]
+          },
+          "problem": {
+            "type": "string",
+            "minLength": 1,
+            "title": "Problem",
+            "examples": [
+              "Broken screen"
+            ]
+          },
+          "status": {
+            "$ref": "#/components/schemas/Status",
+            "default": "pending"
+          }
+        },
+        "type": "object",
+        "required": [
+          "customer_name",
+          "device",
+          "problem"
+        ],
+        "title": "TicketCreate",
+        "description": "What the client sends to create a ticket."
+      },
+      "TicketUpdate": {
+        "properties": {
+          "customer_name": {
+            "type": "string",
+            "minLength": 1,
+            "title": "Customer Name",
+            "examples": [
+              "Juan Dela Cruz"
+            ]
+          },
+          "device": {
+            "type": "string",
+            "minLength": 1,
+            "title": "Device",
+            "examples": [
+              "Android phone"
+            ]
+          },
+          "problem": {
+            "type": "string",
+            "minLength": 1,
+            "title": "Problem",
+            "examples": [
+              "Broken screen"
+            ]
+          },
+          "status": {
+            "$ref": "#/components/schemas/Status"
+          }
+        },
+        "type": "object",
+        "required": [
+          "customer_name",
+          "device",
+          "problem",
+          "status"
+        ],
+        "title": "TicketUpdate",
+        "description": "PUT replaces the whole ticket, so status is required too."
+      }
+    }
+  }
+}
